@@ -1,34 +1,42 @@
-# React + TypeScript + Vite
+# Starter
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A React + TypeScript starter template with a modern, opinionated toolchain.
 
-Currently, two official plugins are available:
+## Stack
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **React 19** — automatic JSX runtime, React Compiler enabled
+- **TypeScript 6** — strict mode
+- **Vite 8** — fast dev server and build
+- **Tailwind CSS 4** — utility-first styling via Vite plugin
+- **Zustand 5** — client state management
+- **TanStack Query 5** — server state and data fetching
+- **Motion 12** — animations (import from `motion/react`)
+- **Valibot 1** — schema validation
+- **Oxlint** — fast linter (replaces ESLint)
 
-## React Compiler
+## Getting Started
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
-
-Note: This will impact Vite dev & build performances.
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```sh
+npm install
+npm run dev
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+## Scripts
+
+```sh
+npm run dev        # start dev server
+npm run build      # type-check + build for production
+npm run preview    # preview production build
+npm run lint       # run oxlint
+npm run lint:fix   # run oxlint with auto-fix
+npm run typecheck  # run tsc --noEmit
+npm run verify     # lint + typecheck
+```
+
+## Code Style
+
+- Named arrow function exports: `export const MyComponent = () => {}`
+- No `import React` — automatic JSX runtime handles it
+- No inline styles — use Tailwind classes
+- No `any` types
+- Styles live in `src/index.css` via `@import "tailwindcss"`
