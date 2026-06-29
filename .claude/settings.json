@@ -1,0 +1,22 @@
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "npm run lint"
+          }
+        ]
+      }
+    ]
+  },
+  "hideFiles": [
+    "vite.config.ts",
+    "node_modules/",
+    ".oxlintrc.json",
+    "package-lock.json",
+    "tsconfig.*"
+  ]
+}
