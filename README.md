@@ -40,3 +40,28 @@ npm run verify     # lint + typecheck
 - No inline styles — use Tailwind classes
 - No `any` types
 - Styles live in `src/index.css` via `@import "tailwindcss"`
+
+## Lint Rules
+
+Configured in `.oxlintrc.json`:
+
+- `typescript/no-explicit-any` — no `any` types
+- `no-console` — `console.log` is banned; use `console.warn` / `console.error`
+- `no-restricted-imports` — blocks `import React from 'react'`
+- `react/rules-of-hooks` — enforces hooks rules
+- `react/only-export-components` — warns on non-component named exports
+
+To enforce a new standard, add a lint rule rather than expanding prompt instructions.
+
+## Claude Code Setup
+
+This project is configured for use with [Claude Code](https://claude.ai/code).
+
+**`.claude/settings.json`** — hooks that run automatically during Claude sessions:
+- Lint runs after every file edit (`PostToolUse` on `Edit` / `Write`)
+
+**`.claude/SKILL.md`** — a project skill Claude loads when editing React/TypeScript files. Enforces the component template, naming conventions, and refactor constraints.
+
+**`CLAUDE.md`** — top-level instructions for Claude: run `npm run verify` before finishing any task, never use `eslint-disable` or `@ts-ignore`.
+
+**`AGENTS.md`** — living handbook for AI agents. Records stack versions, code style rules, architecture notes, and lessons learned. Update it when something notable happens.
