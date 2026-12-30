@@ -65,3 +65,5 @@ This project is configured for use with [Claude Code](https://claude.ai/code).
 **`CLAUDE.md`** — top-level instructions for Claude: run `npm run verify` before finishing any task, never use `eslint-disable` or `@ts-ignore`.
 
 **`AGENTS.md`** — living handbook for AI agents. Records stack versions, code style rules, architecture notes, and lessons learned. Update it when something notable happens.
+
+Template by [Garrett Siegel](https://garrettsiegel.com/).
